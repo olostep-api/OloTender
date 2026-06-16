@@ -1,0 +1,361 @@
+.toolbarCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.toolbarTitleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.button,
+.buttonGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+.button {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 8px 20px rgba(0, 74, 198, 0.15);
+}
+
+.button:hover{
+  transform: translateY(-1px);
+}
+
+.button:disabled{
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in oklch, var(--primary) 24%, var(--border));
+  border-radius: var(--radius);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--primary) 10%, white),
+    white
+  );
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  margin-top: 2rem;
+}
+
+.bannerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary) 12%, white);
+  color: var(--primary);
+  flex: 0 0 auto;
+  animation: spin 1.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bannerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bannerTitle {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.bannerMessage {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  animation: bannerSwap 420ms ease;
+}
+
+.bannerProgress {
+  margin-left: auto;
+  width: 96px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary) 14%, var(--border));
+  overflow: hidden;
+  position: relative;
+}
+
+.bannerProgress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  animation: bannerSweep 1.8s ease-in-out infinite;
+}
+
+.cardGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 56px 20px;
+  border: 1px dashed var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--background) 90%, var(--muted) 10%),
+    var(--background)
+  );
+  text-align: center;
+}
+
+.emptyStateIcon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  background: color-mix(in oklch, var(--primary) 10%, white);
+  color: var(--primary);
+}
+
+.emptyStateTitle {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.emptyStateText {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.heroBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 2px 0;
+}
+
+.heroTitle {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.6rem, 2vw, 2.15rem);
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.heroLead {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted-foreground);
+  font-size: 0.975rem;
+  line-height: 1.6;
+}
+
+
+.skeletonCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  overflow: hidden;
+}
+
+.skeletonLine,
+.skeletonPill,
+.skeletonBlock {
+  position: relative;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.skeletonLine::after,
+.skeletonPill::after,
+.skeletonBlock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+.skeletonLine {
+  height: 18px;
+  border-radius: 999px;
+}
+
+.skeletonPill {
+  height: 22px;
+  border-radius: 999px;
+}
+
+.skeletonBlock {
+  height: 64px;
+  border-radius: var(--radius);
+}
+
+.skeletonRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bannerSwap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bannerSweep {
+  0% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .detailActions {
+    grid-template-columns: 1fr;
+  }
+
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+
+  .toolbarCard,
+  .surfaceBlock {
+    padding: 16px;
+  }
+
+  .detailPanel {
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: calc(100vw - 20px);
+    border-radius: 20px;
+  }
+
+  .detailPanelHeader,
+  .detailPanelBody {
+    padding: 16px;
+  }
+}
